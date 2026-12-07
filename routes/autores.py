@@ -104,3 +104,26 @@ def atualizar_autor(id):
     return jsonify({
         "Aviso": "Autor modificado"
     })
+
+@autores_bp.route("/autores/<int:id>", methods=["DELETE"])
+def excluir_autor(id):
+
+    conexao = conectar_banco()
+
+    resultado = conexao.execute(
+        "DELETE FROM autores WHERE id = ?",
+        (id,)
+    )
+
+    conexao.commit()
+
+    conexao.close()
+
+    if resultado.rowcount == 0:
+        return jsonify({
+            "Aviso": "Autor não encontrado"
+        }), 404
+
+    return jsonify({
+        "Aviso": "Autor deletado com sucesso"
+    })
