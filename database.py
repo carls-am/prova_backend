@@ -3,6 +3,12 @@ import sqlite3
 conexao = sqlite3.connect("biblioteca.db")
 conexao.execute("PRAGMA foreign_keys = ON")
 
+def conectar_banco():
+    conexao = sqlite3.connect("biblioteca.db")
+    conexao.row_factory = sqlite3.Row
+    conexao.execute("PRAGMA foreign_keys = ON")
+    return conexao
+
 try:
     cursor = sqlite3.connect("biblioteca.db")
     conexao.execute("""
