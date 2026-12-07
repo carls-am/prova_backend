@@ -3,9 +3,30 @@ from database import conectar_banco
 
 autores_bp = Blueprint("autores", __name__)
 
+def confere_eba():
+
+    conexao = conectar_banco()
+
+    alvo = conexao.execute("""
+        SELECT id
+        FROM autores
+        WHERE id = ?
+        """, (id,)).fetchone()
+
+    if alvo is None:
+        conexao.close()
+
+        return jsonify({
+           "Aviso": "Autor nao encontrado",
+        }), 404
+
+    conexao.close()
+
+
 @autores_bp.route("/autores", methods=["GET"])
 def listar_autores():
 
+    confere_eba()
     conexao = conectar_banco()
     try:
     
@@ -32,6 +53,7 @@ def listar_autores():
 @autores_bp.route("/autores/<int:id>", methods=["GET"])
 def buscar_autor(id):
 
+    confere_eba()
     conexao = conectar_banco()
 
     autor = conexao.execute(
@@ -77,6 +99,7 @@ def atualizar_autor(id):
     nome = dados["nome"]
     nacionalidade = dados["nacionalidade"]
 
+    confere_eba()
     conexao = conectar_banco()
     resultado = conexao.execute(
         """
@@ -102,6 +125,7 @@ def atualizar_autor(id):
 @autores_bp.route("/autores/<int:id>", methods=["DELETE"])
 def excluir_autor(id):
 
+    confere_eba()
     conexao = conectar_banco()
 
     resultado = conexao.execute(

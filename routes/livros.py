@@ -3,8 +3,32 @@ from database import conectar_banco
 
 livros_bp = Blueprint("livros", __name__)
 
+
+def confere_eba():
+
+    conexao = conectar_banco()
+
+    alvo = conexao.execute("""
+        SELECT id
+        FROM livros
+        WHERE id = ?
+        """, (id,)).fetchone()
+
+    if alvo is None:
+        conexao.close()
+
+        return jsonify({
+           "Aviso": "Livro nao encontrado",
+        }), 404
+
+    conexao.close()
+
+
+
 @livros_bp.route("/pesquisa", methods=["GET"])
 def listar_livros():
+
+    confere_eba()
 
     conexao = conectar_banco()
 
@@ -24,6 +48,8 @@ def listar_livros():
 
 @livros_bp.route("/livros/<int:id>", methods=["GET"])
 def buscar_livro(id):
+
+    confere_eba()
 
     conexao = conectar_banco()
 
@@ -86,6 +112,8 @@ def atualizar_livro(id):
     ano = dados["ano"]
     autorid = dados["autorid"]
 
+    confere_eba()
+
     conexao = conectar_banco()
 
     autor = conexao.execute("""
@@ -126,6 +154,8 @@ def atualizar_livro(id):
 
 @livros_bp.route("/livros/<int:id>", methods=["DELETE"])
 def excluir_livros(id):
+
+    confere_eba()
 
     conexao = conectar_banco()
 
