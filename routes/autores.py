@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, abort
+from flask import Blueprint, jsonify, abort, request
 from database import conectar_banco
 
 autores_bp = Blueprint("autores", __name__)
@@ -30,7 +30,7 @@ def listar_autores():
         conexao.close()
 
 @autores_bp.route("/autores/<int:id>", methods=["GET"])
-def buscar_livro(id):
+def buscar_autor(id):
 
     conexao = conectar_banco()
 
@@ -46,3 +46,32 @@ def buscar_livro(id):
             "nome": autor["nome"],
             "nacionalidade": autor["nacionalidade"]
         }), 200
+
+@autores_bp.route("/autores", methods=["POST"])
+def cadastrar_autor():
+
+    dados = request.get_json()
+
+    nome = dados["nome"]
+    nacionalidade = dados["nacionalidade"]
+
+    conexao = conectar_banco()
+    cursor = conexao.execute(
+        """
+        INSERT INTO autores
+        (nome, nacionalidade)
+        VALUES (?, ?)
+        """, (nome, nacionalidade)
+    )
+
+    conexao.commit()
+    idautor = cursor.lastrowid
+    conexao.close()
+    return jsonify({
+        "Aviso": "Autor cadastrado com sucesso morra imediatamente",
+        "autor": {
+            "id": idautor,
+            "nome": nome,
+            "nacionalidade": nacionalidade
+        }
+    }), 201
