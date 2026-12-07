@@ -13,7 +13,7 @@ def listar_autores():
         SELECT * FROM autores
         ORDER BY id
         """
-    ).fetchall()
+        ).fetchall()
 
         resultado = []
 
@@ -65,15 +65,9 @@ def cadastrar_autor():
     )
 
     conexao.commit()
-    idautor = cursor.lastrowid
     conexao.close()
     return jsonify({
-        "Aviso": "Autor cadastrado com sucesso morra imediatamente",
-        "autor": {
-            "id": idautor,
-            "nome": nome,
-            "nacionalidade": nacionalidade
-        }
+        "Aviso": "Autor cadastrado com sucesso morra imediatamente"
     }), 201
 
 @autores_bp.route("/autores/<int:id>", methods=["PUT"])
