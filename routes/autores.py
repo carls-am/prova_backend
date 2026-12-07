@@ -75,3 +75,32 @@ def cadastrar_autor():
             "nacionalidade": nacionalidade
         }
     }), 201
+
+@autores_bp.route("/autores/<int:id>", methods=["PUT"])
+def atualizar_autor(id):
+    dados = request.get_json()
+
+    nome = dados["nome"]
+    nacionalidade = dados["nacionalidade"]
+
+    conexao = conectar_banco()
+    resultado = conexao.execute(
+        """
+        UPDATE autores
+        SET
+            nome = ?,
+            nacionalidade = ?
+        WHERE id = ?
+        """,(nome, nacionalidade, id)
+    )
+
+    conexao.commit()
+    conexao.close()
+
+    if resultado.rowcount == 0:
+        return jsonify({
+            "Aviso": "Autor nao encontrado"
+        }), 404
+    return jsonify({
+        "Aviso": "Autor modificado"
+    })
