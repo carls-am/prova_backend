@@ -25,7 +25,7 @@ try:
     """)
 
     cursor.execute("""
-    CREATE TABLE IF NOT EXISTS livros (
+    CREATE TABLE IF NOT EXISTS usuarios (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT NOT NULL,
         email TEXT UNIQUE,
