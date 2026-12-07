@@ -40,6 +40,9 @@ try:
     )
     """)
 
+    conexao.commit()
+    conexao.close()
+
 except Exception as erro:
     conexao.rollback()
     print("Erro ao conectar com o banco de dados", erro)
